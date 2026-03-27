@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>LRI RFP #LRI-2026-0042 — Deal Strategy</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#080b12;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:13px;color:#e8e6df;padding:32px 24px;min-height:100vh}
+.page{max-width:960px;margin:0 auto}
+.top-label{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#5f5e5a;margin-bottom:6px}
+h1{font-size:22px;font-weight:500;color:#e8e6df;margin-bottom:4px}
+.meta{font-size:11px;color:#5f5e5a;margin-bottom:28px}
+.section-title{font-size:10px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:#5f5e5a;margin-bottom:10px;margin-top:0}
+.card{background:#1e2535;border:0.5px solid rgba(255,255,255,0.08);border-radius:8px;padding:14px}
+.card-title{font-size:11px;font-weight:500;color:#9b9890;margin-bottom:4px}
+.card-value{font-size:22px;font-weight:500;color:#e8e6df}
+.card-sub{font-size:11px;color:#5f5e5a;margin-top:3px}
+.grid-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:20px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:20px}
+.go-area{display:flex;align-items:center;gap:12px;margin-bottom:24px;padding:16px;background:#161b27;border:0.5px solid rgba(255,255,255,0.08);border-radius:8px}
+.ring{width:64px;height:64px;border-radius:50%;background:conic-gradient(#34d399 0% 78%,rgba(255,255,255,0.06) 78% 100%);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ring-inner{width:46px;height:46px;border-radius:50%;background:#1e2535;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500;color:#34d399}
+.go-badge{background:#0a2e1a;color:#34d399;border:0.5px solid #1a5c38;border-radius:6px;padding:4px 12px;font-size:12px;font-weight:500;letter-spacing:.04em;display:inline-block;margin-bottom:4px}
+.go-desc{font-size:11px;color:#9b9890;line-height:1.5}
+.nav-tabs{display:flex;gap:4px;margin-bottom:18px;flex-wrap:wrap}
+.tab{padding:5px 12px;border-radius:6px;font-size:11px;cursor:pointer;background:transparent;border:0.5px solid rgba(255,255,255,0.08);color:#9b9890;transition:all .15s}
+.tab:hover{background:#1a2035;color:#e8e6df}
+.tab.active{background:#1e2535;color:#e8e6df;border-color:rgba(255,255,255,0.15)}
+.pane{display:none}.pane.active{display:block}
+.heatmap-header,.heatmap-row{display:grid;grid-template-columns:150px repeat(4,1fr);gap:4px;margin-bottom:4px;align-items:center}
+.hm-col-label{text-align:center;font-size:10px;font-weight:500;color:#5f5e5a;letter-spacing:.04em}
+.hm-row-label{font-size:11px;color:#9b9890;padding-right:8px}
+.hm-cell{height:28px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:500}
+.cell-strong{background:#0a2e1a;color:#34d399;border:0.5px solid #1a5c38}
+.cell-moderate{background:#2a1e08;color:#EF9F27;border:0.5px solid #5c3e0a}
+.cell-gap{background:#2e0a0a;color:#f87171;border:0.5px solid #5c1a1a}
+.hm-legend{display:flex;gap:16px;margin-top:12px}
+.hm-leg-item{display:flex;align-items:center;gap:5px;font-size:10px;color:#9b9890}
+.hm-leg-dot{width:10px;height:10px;border-radius:2px}
+.risk-item{background:#1e2535;border:0.5px solid rgba(255,255,255,0.08);border-left:2px solid;border-radius:0 6px 6px 0;padding:12px 14px;margin-bottom:8px}
+.risk-high{border-left-color:#E24B4A}.risk-med{border-left-color:#EF9F27}
+.risk-blue{border-left-color:#3B8BD4}.risk-teal{border-left-color:#1D9E75}
+.risk-amber{border-left-color:#EF9F27}.risk-purple{border-left-color:#7F77DD}
+.risk-title{font-size:12px;font-weight:500;color:#e8e6df;margin-bottom:3px}
+.risk-detail{font-size:11px;color:#9b9890;line-height:1.5}
+.badge{display:inline-block;font-size:9px;font-weight:500;letter-spacing:.05em;text-transform:uppercase;padding:2px 6px;border-radius:4px;margin-bottom:5px}
+.badge-high{background:#2e0a0a;color:#f87171}
+.badge-med{background:#2a1e08;color:#EF9F27}
+.badge-mit{background:#0a1f2e;color:#60a5fa;font-size:9px;margin-top:5px;display:inline-block;padding:2px 6px;border-radius:4px}
+.diff-item{background:#1e2535;border:0.5px solid rgba(255,255,255,0.08);border-left:2px solid #7F77DD;border-radius:0 6px 6px 0;padding:12px 14px;margin-bottom:8px;overflow:hidden}
+.diff-num{font-size:20px;font-weight:500;color:#7F77DD;float:right;opacity:.5}
+.price-row{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.price-label{width:180px;font-size:11px;color:#9b9890;flex-shrink:0}
+.price-bar-wrap{flex:1;height:6px;background:rgba(255,255,255,0.06);border-radius:3px;overflow:hidden}
+.price-fill{height:100%;border-radius:3px}
+.price-val{width:52px;text-align:right;font-size:11px;font-weight:500;color:#e8e6df}
+.price-divider{border:none;border-top:0.5px solid rgba(255,255,255,0.08);margin:10px 0}
+.exec-box{background:#161b27;border:0.5px solid rgba(255,255,255,0.08);border-radius:8px;padding:16px;font-size:12px;line-height:1.7;color:#9b9890}
+.exec-box strong{color:#e8e6df;font-weight:500}
+.exec-box p{margin-bottom:10px}
+.exec-box p:last-child{margin-bottom:0}
+.comp-chip{display:inline-block;background:#161b27;border:0.5px solid rgba(255,255,255,0.12);border-radius:20px;padding:3px 10px;font-size:11px;color:#9b9890;margin:2px 3px}
+.win-note{margin-top:12px;font-size:11px;color:#9b9890;line-height:1.7;background:#161b27;border-radius:6px;padding:10px 12px}
+.qa-section{margin-top:40px;border-top:0.5px solid rgba(255,255,255,0.08);padding-top:28px}
+.qa-section-title{font-size:18px;font-weight:500;color:#e8e6df;margin-bottom:4px}
+.qa-section-sub{font-size:11px;color:#5f5e5a;margin-bottom:20px}
+.qa-item{border:0.5px solid rgba(255,255,255,0.08);border-radius:8px;margin-bottom:8px;overflow:hidden}
+.qa-q{padding:12px 14px;cursor:pointer;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;background:#161b27;transition:background .15s}
+.qa-q:hover,.qa-q.open{background:#1e2535}
+.q-tag{font-size:9px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:4px;flex-shrink:0;margin-top:1px}
+.tag-a{background:#0a2e1a;color:#34d399;border:0.5px solid #1a5c38}
+.tag-b{background:#0a1f2e;color:#60a5fa;border:0.5px solid #1a4060}
+.tag-c{background:#1e1040;color:#a78bfa;border:0.5px solid #3d2880}
+.tag-d{background:#2e1a08;color:#EF9F27;border:0.5px solid #5c3e0a}
+.tag-x{background:#1a1a2e;color:#9b9890;border:0.5px solid #2e2e40}
+.q-text{font-size:12px;font-weight:500;color:#e8e6df;flex:1}
+.qa-chevron{width:14px;height:14px;flex-shrink:0;opacity:.4;transition:transform .2s;color:#e8e6df}
+.qa-chevron.open{transform:rotate(180deg)}
+.qa-a{display:none;padding:14px;background:#0f1117;border-top:0.5px solid rgba(255,255,255,0.06);font-size:12px;color:#9b9890;line-height:1.65}
+.qa-a.open{display:block}
+.qa-a strong{color:#e8e6df;font-weight:500}
+.verdict{display:inline-block;margin-top:8px;background:#0a1f2e;color:#60a5fa;border:0.5px solid #1a4060;border-radius:4px;padding:3px 8px;font-size:10px;font-weight:500}
+.verdict.red{background:#2e0a0a;color:#f87171;border-color:#5c1a1a}
+.verdict.amber{background:#2a1e08;color:#EF9F27;border-color:#5c3e0a}
+.verdict.green{background:#0a2e1a;color:#34d399;border-color:#1a5c38}
+.data-row{display:flex;align-items:center;gap:8px;margin-top:8px}
+.data-bar-wrap{flex:1;height:4px;background:rgba(255,255,255,0.08);border-radius:2px;overflow:hidden}
+.data-fill{height:100%;border-radius:2px}
+.data-label{font-size:11px;color:#5f5e5a;width:200px;flex-shrink:0}
+.data-val{font-size:11px;font-weight:500;color:#e8e6df;width:42px;text-align:right;flex-shrink:0}
+</style>
+</head>
+<body>
+<div class="page">
+
+<div class="top-label">Confidential — internal strategy document</div>
+<h1>LRI RFP #LRI-2026-0042 — Deal Strategy Report</h1>
+<div class="meta">Lunar Resorts International &nbsp;·&nbsp; Response deadline: April 15, 2026 &nbsp;·&nbsp; Budget: $8M–$12M &nbsp;·&nbsp; Generated March 27, 2026</div>
+
+<div class="go-area">
+  <div class="ring"><div class="ring-inner">78%</div></div>
+  <div>
+    <div class="go-badge">GO — Pursue</div>
+    <div class="go-desc">Confidence score 78/100. Contract is strategically high-value with winnable technical differentiation. Two critical-path gaps (offline AI, sub-60s safety SLA) require architectural commitments before submission. Recommended bid: <strong style="color:#EF9F27">$10.2M Phase 1</strong> + $2.1M/yr ops.</div>
+  </div>
+</div>
+
+<div class="grid-4">
+  <div class="card"><div class="card-title">Requirements total</div><div class="card-value">23</div><div class="card-sub">across 4 modules</div></div>
+  <div class="card"><div class="card-title">Strong delivery</div><div class="card-value" style="color:#34d399">14</div><div class="card-sub">61% of scope</div></div>
+  <div class="card"><div class="card-title">Gaps identified</div><div class="card-value" style="color:#f87171">4</div><div class="card-sub">require partners/R&D</div></div>
+  <div class="card"><div class="card-title">Recommended bid</div><div class="card-value" style="color:#EF9F27">$10.2M</div><div class="card-sub">Phase 1 build</div></div>
+</div>
+
+<div class="nav-tabs">
+  <div class="tab active" onclick="showPane('heatmap',this)">Requirements heatmap</div>
+  <div class="tab" onclick="showPane('risks',this)">Risk flags</div>
+  <div class="tab" onclick="showPane('differentiators',this)">Differentiators</div>
+  <div class="tab" onclick="showPane('pricing',this)">Pricing breakdown</div>
+  <div class="tab" onclick="showPane('competitive',this)">Competitive</div>
+  <div class="tab" onclick="showPane('exec',this)">Executive summary</div>
+</div>
+
+<div id="pane-heatmap" class="pane active">
+  <div class="section-title">Delivery confidence by requirement</div>
+  <div class="heatmap-header">
+    <div></div>
+    <div class="hm-col-label">A: Concierge</div>
+    <div class="hm-col-label">B: Crew Ops</div>
+    <div class="hm-col-label">C: Supply Chain</div>
+    <div class="hm-col-label">D: Safety</div>
+  </div>
+  <div id="hm-rows"></div>
+  <div class="hm-legend">
+    <div class="hm-leg-item"><div class="hm-leg-dot" style="background:#0a2e1a;border:0.5px solid #1a5c38"></div>Strong</div>
+    <div class="hm-leg-item"><div class="hm-leg-dot" style="background:#2a1e08;border:0.5px solid #5c3e0a"></div>Moderate</div>
+    <div class="hm-leg-item"><div class="hm-leg-dot" style="background:#2e0a0a;border:0.5px solid #5c1a1a"></div>Gap</div>
+  </div>
+</div>
+
+<div id="pane-risks" class="pane">
+  <div class="section-title">Highest-risk requirements with mitigation strategies</div>
+  <div class="risk-item risk-high"><span class="badge badge-high">Critical risk</span><div class="risk-title">Sub-90s emergency response (Module D)</div><div class="risk-detail">Current industry benchmark for AI anomaly-to-protocol initiation is 3–5 min. Achieving &lt;60s requires deeply hardened on-premise edge inference plus pre-staged protocol trees — no cloud round-trip tolerated.</div><span class="badge badge-mit">Mitigation: Deploy dedicated edge AI nodes per habitat. Pre-compile all emergency decision trees. Bypass LLM inference for safety-critical paths — use rule-engine + lightweight classifier only.</span></div>
+  <div class="risk-item risk-high"><span class="badge badge-high">Critical risk</span><div class="risk-title">Offline AI during 14-minute Earth blackouts (Module A)</div><div class="risk-detail">Full NLU, preference modeling, and room control integration must function with zero Earth connectivity. Standard cloud-dependent LLM stack fails entirely. Requires a fully on-prem model stack — fine-tuned SLM (3–7B params) at minimum.</div><span class="badge badge-mit">Mitigation: Llama/Mistral fine-tune on hospitality domain deployed on-prem. Sync-on-reconnect architecture. Quantized inference (INT4) to fit constrained lunar server hardware.</span></div>
+  <div class="risk-item risk-high"><span class="badge badge-high">Critical risk</span><div class="risk-title">99.999% uptime on safety-critical modules (Module D)</div><div class="risk-detail">Five-nines SLA allows &lt;5.3 min downtime/year. In a lunar habitat, any downtime on decompression or radiation-event detection is potentially fatal. Requires full hardware redundancy, hot-standby failover, and self-healing orchestration.</div><span class="badge badge-mit">Mitigation: Active-active dual-node deployment for Module D. Offline-first design with local state replication. Negotiate force-majeure carveout for resupply delays impacting hardware replacement.</span></div>
+  <div class="risk-item risk-med"><span class="badge badge-med">Elevated risk</span><div class="risk-title">Biometric mood analysis for guest preferences (Module A)</div><div class="risk-detail">Real-time biometric inference for mood is nascent technology. Accuracy in low-gravity pressurized environments is unproven. Privacy and consent framing is legally complex for UHNW guests.</div><span class="badge badge-mit">Mitigation: Scope biometric to opt-in wearable integration only. Reframe as "comfort preference inference." Exclude facial expression analysis from v1.</span></div>
+  <div class="risk-item risk-med"><span class="badge badge-med">Elevated risk</span><div class="risk-title">1/6g fatigue modeling for crew scheduling (Module B)</div><div class="risk-detail">No validated fatigue model exists for sustained lunar-gravity work environments. A flawed model that over-schedules staff creates liability; under-scheduling erodes ops efficiency gains.</div><span class="badge badge-mit">Mitigation: Partner with aerospace medicine research group. Build model as hypothesis-driven with mandatory 60-day calibration period. Exclude fatigue-model accuracy from SLA scope in year 1.</span></div>
+</div>
+
+<div id="pane-differentiators" class="pane">
+  <div class="section-title">Our 3 strongest differentiators for this pursuit</div>
+  <div class="diff-item"><div class="diff-num">01</div><div class="risk-title">Edge-first AI architecture</div><div class="risk-detail" style="margin-top:4px">Most competitors will propose cloud-native platforms with "offline mode" bolted on. Our edge-native architecture — fine-tuned SLMs, local vector stores, sync-on-reconnect — is purpose-built for exactly the disconnected, high-stakes environments LRI describes. The 14-minute blackout problem is our home turf.</div></div>
+  <div class="diff-item"><div class="diff-num">02</div><div class="risk-title">Critical infrastructure + hospitality hybrid experience</div><div class="risk-detail" style="margin-top:4px">The rare combination of luxury hospitality AI and safety-critical systems is precisely this contract's ask. Competitors strong in one domain are typically weak in the other. Our portfolio spans both — this is a durable defensible moat.</div></div>
+  <div class="diff-item"><div class="diff-num">03</div><div class="risk-title">Mars-forward scalability story</div><div class="risk-detail" style="margin-top:4px">LRI explicitly flags a Mars orbital station by 2029. We should front-load our architecture's scalability to multi-site, higher-latency, and eventual Mars comm delay (up to 24 minutes). No one else will have a credible Mars story. This wins the long-term relationship.</div></div>
+</div>
+
+<div id="pane-pricing" class="pane">
+  <div class="section-title">Recommended price point — $10.2M Phase 1</div>
+  <div class="grid-2">
+    <div class="card"><div class="card-title">Phase 1 build (12 months)</div><div class="card-value" style="color:#EF9F27">$10.2M</div><div class="card-sub">Positions at 85th percentile of range</div></div>
+    <div class="card"><div class="card-title">Annual ops (Year 2+)</div><div class="card-value" style="color:#3B8BD4">$2.1M</div><div class="card-sub">Within $1.5M–$2.5M band</div></div>
+  </div>
+  <div class="section-title">Module-level breakdown</div>
+  <div class="price-row"><div class="price-label">Module D — Safety</div><div class="price-bar-wrap"><div class="price-fill" style="width:32%;background:#E24B4A"></div></div><div class="price-val">$3.3M</div></div>
+  <div class="price-row"><div class="price-label">Module A — Concierge</div><div class="price-bar-wrap"><div class="price-fill" style="width:30%;background:#7F77DD"></div></div><div class="price-val">$3.1M</div></div>
+  <div class="price-row"><div class="price-label">Module B — Crew Ops</div><div class="price-bar-wrap"><div class="price-fill" style="width:20%;background:#1D9E75"></div></div><div class="price-val">$2.0M</div></div>
+  <div class="price-row"><div class="price-label">Module C — Supply Chain</div><div class="price-bar-wrap"><div class="price-fill" style="width:18%;background:#3B8BD4"></div></div><div class="price-val">$1.8M</div></div>
+  <hr class="price-divider"/>
+  <div class="price-row"><div class="price-label" style="color:#e8e6df;font-weight:500">Total Phase 1</div><div class="price-bar-wrap"><div class="price-fill" style="width:85%;background:#EF9F27"></div></div><div class="price-val" style="color:#EF9F27">$10.2M</div></div>
+  <div style="margin-top:12px;font-size:11px;color:#9b9890;line-height:1.7"><strong style="color:#e8e6df">Rationale:</strong> $10.2M reflects safety-critical complexity premium (99.999% SLA, custom edge hardware) and proprietary R&D cost (fatigue modeling, offline LLM fine-tune). Bidding at the $8M floor signals commoditization. $12M ceiling risks elimination in first-pass scoring. $10.2M anchors at premium without triggering cost-sensitivity.</div>
+</div>
+
+<div id="pane-competitive" class="pane">
+  <div class="section-title">Likely bidders and positioning</div>
+  <div class="risk-item risk-blue"><div class="risk-title">Palantir / AIP</div><div class="risk-detail">Strongest competitor. AIP platform covers ops intelligence, anomaly detection, and supply chain. Deep aerospace relationships. <strong style="color:#f87171">Weakness:</strong> no hospitality DNA; guest-facing concierge would be generic. Likely to overbid ($13M+). <span class="comp-chip">Supply chain</span><span class="comp-chip">Anomaly detection</span></div></div>
+  <div class="risk-item risk-teal"><div class="risk-title">Axiom Space / Hilton partnership</div><div class="risk-detail">Emerging threat — publicized space hospitality partnership. May propose vertically integrated platform. <strong style="color:#f87171">Weakness:</strong> no proven AI platform; would be integrating 3rd party tools. <span class="comp-chip">Domain knowledge</span><span class="comp-chip">Industry relationships</span></div></div>
+  <div class="risk-item risk-amber"><div class="risk-title">Infor Hospitality + Boeing Defense SI</div><div class="risk-detail">Likely consortium play. Infor brings property management, Boeing brings aerospace safety. <strong style="color:#f87171">Weakness:</strong> integration seams between two large orgs; unlikely to deliver modern LLM-based concierge. <span class="comp-chip">Hospitality PMS</span><span class="comp-chip">Safety systems</span></div></div>
+  <div class="risk-item risk-purple"><div class="risk-title">Oracle Hospitality / OPERA Cloud</div><div class="risk-detail">Entrenched hospitality platform with AI bolt-ons. Will pitch "proven scale" and low risk. <strong style="color:#f87171">Weakness:</strong> cloud-native, cannot operate in 14-min blackout scenarios; no space credibility. <span class="comp-chip">PMS integration</span><span class="comp-chip">Enterprise scale</span></div></div>
+  <div class="win-note"><strong style="color:#e8e6df">Win theme vs. field:</strong> Position as the only bidder that doesn't have to retrofit for space. Everyone else is adapting an Earth product. We're designing for the environment.</div>
+</div>
+
+<div id="pane-exec" class="pane">
+  <div class="section-title">Executive summary — draft for proposal submission</div>
+  <div class="exec-box">
+    <p><strong>[Your Company Name]</strong> respectfully submits this proposal in response to RFP #LRI-2026-0042 for Lunar Resorts International's AI-Powered Guest Experience &amp; Operations Platform. We are the partner best positioned to deliver this mission — because we design for the environment, not around it.</p>
+    <p>LRI operates at the intersection of two domains where most technology vendors choose only one: ultra-luxury hospitality and safety-critical infrastructure. Your challenge is not simply deploying AI — it is deploying AI that works when the lights go out, when the Earth is 380,000 kilometers away, and when a 90-second response window is the difference between an incident and a fatality. We have built systems that operate under exactly these constraints.</p>
+    <p>Our proposed platform addresses all four modules of your scope. <strong>Module A (Intelligent Concierge)</strong> deploys an edge-native, offline-capable AI concierge using a fine-tuned small language model running entirely on lunar servers — full NLU, preference modeling, and room control integration persist through 14-minute communication blackouts with no degradation. <strong>Module B (Crew Operations)</strong> introduces the first AI scheduling system calibrated for lunar circadian and 1/6g fatigue patterns, built in partnership with leading aerospace medicine researchers. <strong>Module C (Supply Chain)</strong> delivers demand forecasting at your 95%+ accuracy target through a physics-informed forecasting model trained on resupply mission constraints. <strong>Module D (Safety)</strong> achieves sub-60-second protocol initiation through a dedicated edge safety layer that bypasses cloud inference entirely — rule-engine and lightweight classifier with pre-staged protocol trees.</p>
+    <p>We are proposing a <strong>Phase 1 engagement of $10.2M</strong> over 12 months, with an annual operational commitment of $2.1M. This reflects the true complexity of safety-critical, offline-first AI in a novel physical environment — and the premium engineering that makes 99.999% uptime possible without a repair crew on standby.</p>
+    <p>Looking beyond Phase 1, our architecture is designed to scale to your 2029 Mars orbital station. The same edge-native principles that handle 14-minute Moon blackouts extend naturally to 24-minute Mars communication delays. We are not proposing a solution for today's three lunar modules. We are proposing the platform that runs humanity's off-world hospitality operations for the next decade.</p>
+  </div>
+</div>
+
+<!-- Q&A SECTION -->
+<div class="qa-section">
+  <div class="qa-section-title">Deal intelligence — follow-up Q&A</div>
+  <div class="qa-section-sub">10 questions derived from RFP data — click any question to expand the answer</div>
+  <div id="qa-list"></div>
+</div>
+
+</div>
+
+<script>
+const reqs=[
+  {label:"NLU voice + text, 12 langs",A:"Strong",B:"-",C:"-",D:"-"},
+  {label:"Offline AI (blackout)",A:"Gap",B:"-",C:"-",D:"-"},
+  {label:"Predictive guest preferences",A:"Moderate",B:"-",C:"-",D:"-"},
+  {label:"Biometric mood analysis",A:"Gap",B:"-",C:"-",D:"-"},
+  {label:"Room environment integration",A:"Moderate",B:"-",C:"-",D:"-"},
+  {label:"Lunar fatigue scheduling",B:"Moderate",A:"-",C:"-",D:"-"},
+  {label:"Real-time task routing",B:"Strong",A:"-",C:"-",D:"-"},
+  {label:"Predictive maintenance alerts",B:"Strong",A:"-",C:"-",D:"-"},
+  {label:"Crew mgmt API integration",B:"Moderate",A:"-",C:"-",D:"-"},
+  {label:"Demand forecasting 95%+",C:"Moderate",A:"-",B:"-",D:"-"},
+  {label:"Resupply manifest optimizer",C:"Strong",A:"-",B:"-",D:"-"},
+  {label:"Waste / recycling modeling",C:"Strong",A:"-",B:"-",D:"-"},
+  {label:"Earth-side logistics dashboard",C:"Strong",A:"-",B:"-",D:"-"},
+  {label:"2400+ sensor anomaly detect",D:"Strong",A:"-",B:"-",C:"-"},
+  {label:"Auto emergency protocol init",D:"Gap",A:"-",B:"-",C:"-"},
+  {label:"Location tracking + evacuation",D:"Moderate",A:"-",B:"-",C:"-"},
+  {label:"Sub-60s response time SLA",D:"Gap",A:"-",B:"-",C:"-"},
+  {label:"99.999% uptime (safety)",A:"Moderate",B:"Moderate",C:"-",D:"Gap"},
+  {label:"Data sovereignty on-prem",A:"Strong",B:"Strong",C:"Strong",D:"Strong"},
+  {label:"Zero-trust / AES-256 / TLS 1.3",A:"Strong",B:"Strong",C:"Strong",D:"Strong"},
+  {label:"REST / GraphQL / MQTT",A:"Strong",B:"Strong",C:"Strong",D:"Strong"},
+  {label:"Mars scalability (2029)",A:"Moderate",B:"Moderate",C:"Moderate",D:"Moderate"},
+  {label:"<200ms local latency",A:"Strong",B:"Strong",C:"Strong",D:"Strong"}
+];
+const classMap={"Strong":"cell-strong","Moderate":"cell-moderate","Gap":"cell-gap","-":""};
+const labelMap={"Strong":"STRONG","Moderate":"MOD","Gap":"GAP","-":"—"};
+const cols=["A","B","C","D"];
+document.getElementById('hm-rows').innerHTML=reqs.map(r=>{
+  const cells=cols.map(c=>{
+    const cls=classMap[r[c]];const lbl=labelMap[r[c]];
+    if(!cls)return'<div class="hm-cell" style="background:transparent;color:#5f5e5a">'+lbl+'</div>';
+    return'<div class="hm-cell '+cls+'">'+lbl+'</div>';
+  }).join('');
+  return'<div class="heatmap-row"><div class="hm-row-label">'+r.label+'</div>'+cells+'</div>';
+}).join('');
+
+const qs=[
+  {tag:"tag-d",tl:"MOD D",q:"Which module is hardest to staff?",a:'<strong>Module D — Safety &amp; Emergency Response</strong> is the hardest to staff by a wide margin. It requires a rare triple-overlap: aerospace systems engineers, safety-critical software engineers familiar with IEC 61508 / DO-178C standards, and ML engineers with anomaly detection expertise. Globally, there are perhaps a few hundred engineers who tick all three boxes — and most are employed by NASA, ESA, SpaceX, or Boeing. Module B (Crew Ops) is second-hardest, requiring aerospace medicine familiarity for the fatigue model.<br><br><div class="data-row"><div class="data-label">Module D — Safety staffing difficulty</div><div class="data-bar-wrap"><div class="data-fill" style="width:95%;background:#E24B4A"></div></div><div class="data-val">95%</div></div><div class="data-row"><div class="data-label">Module B — Crew Ops difficulty</div><div class="data-bar-wrap"><div class="data-fill" style="width:72%;background:#EF9F27"></div></div><div class="data-val">72%</div></div><div class="data-row"><div class="data-label">Module A — Concierge difficulty</div><div class="data-bar-wrap"><div class="data-fill" style="width:55%;background:#7F77DD"></div></div><div class="data-val">55%</div></div><div class="data-row"><div class="data-label">Module C — Supply Chain difficulty</div><div class="data-bar-wrap"><div class="data-fill" style="width:38%;background:#3B8BD4"></div></div><div class="data-val">38%</div></div><br><span class="verdict amber">Recommend: subcontract Module D safety-critical certification to a space-qualified partner (e.g. Moog, Curtiss-Wright)</span>'},
+  {tag:"tag-x",tl:"BUDGET",q:"If LRI scores cost at only 15%, should we bid higher than $10.2M?",a:'<strong>No — but the reasoning matters.</strong> At 15% weight, cost has a maximum swing of 15 points between the cheapest and most expensive bid. However, evaluators use cost as a proxy for credibility: a bid below $10M on a 99.999%-SLA safety contract raises red flags. A bid above $11.5M risks being filtered in a first-pass budget compliance check before scoring begins. The $10.2M sweet spot sits at the 85th percentile of the range — it signals "premium, but justified" without triggering sticker shock. The real lever is the 30% technical score: a strong architecture narrative is worth more points than shaving $1M off the bid.<br><br><span class="verdict green">Recommendation: Hold at $10.2M. Compete on technical score, not price.</span>'},
+  {tag:"tag-a",tl:"MOD A",q:"What's the realistic accuracy of offline NLU in a lunar environment?",a:'<strong>Achievable but constrained.</strong> A fine-tuned 7B-parameter SLM (e.g. Mistral-7B or Llama-3-8B) running INT4-quantized inference on a capable on-prem server can achieve 88–93% intent recognition accuracy on hospitality domain prompts — versus 96–98% for a cloud-hosted frontier model. The 5–8% accuracy delta is largely in edge cases: ambiguous multi-intent requests, code-switching between languages, and novel guest phrasing.<br><br><div class="data-row"><div class="data-label">Cloud LLM (baseline)</div><div class="data-bar-wrap"><div class="data-fill" style="width:97%;background:#34d399"></div></div><div class="data-val">97%</div></div><div class="data-row"><div class="data-label">On-prem SLM (fine-tuned)</div><div class="data-bar-wrap"><div class="data-fill" style="width:91%;background:#EF9F27"></div></div><div class="data-val">91%</div></div><div class="data-row"><div class="data-label">Generic on-prem SLM</div><div class="data-bar-wrap"><div class="data-fill" style="width:74%;background:#E24B4A"></div></div><div class="data-val">74%</div></div><br><span class="verdict amber">Proposal language: commit to "90%+ intent accuracy during blackout periods" — achievable and defensible.</span>'},
+  {tag:"tag-c",tl:"MOD C",q:"Can we realistically hit the 95% supply forecasting accuracy target?",a:'<strong>Yes, with caveats.</strong> For high-volume predictable consumables (food, water, oxygen), 95%+ accuracy is achievable within 3–6 months of production data. These follow near-deterministic consumption curves. The harder problem is medical supplies — demand is event-driven and low-frequency, making statistical forecasting unreliable. A hybrid approach works: ML forecasting for tier-1 consumables, rule-based safety-stock buffers for medical.<br><br><div class="data-row"><div class="data-label">Food / water / O2</div><div class="data-bar-wrap"><div class="data-fill" style="width:96%;background:#34d399"></div></div><div class="data-val">96%</div></div><div class="data-row"><div class="data-label">Cleaning / maintenance supplies</div><div class="data-bar-wrap"><div class="data-fill" style="width:88%;background:#EF9F27"></div></div><div class="data-val">88%</div></div><div class="data-row"><div class="data-label">Medical / specialty items</div><div class="data-bar-wrap"><div class="data-fill" style="width:71%;background:#E24B4A"></div></div><div class="data-val">71%</div></div><br><span class="verdict green">Proposal framing: "95%+ accuracy for tier-1 consumables; safety-stock modeling for medical." Avoids an overcommit.</span>'},
+  {tag:"tag-b",tl:"MOD B",q:"How long does it take to build and validate the lunar fatigue model?",a:'<strong>Approximately 9–14 months end-to-end.</strong> Phase 1 (months 1–3): literature synthesis from ISS microgravity and Antarctic winter-over research. Phase 2 (months 3–6): deploy passive sensing (wearables, task completion metrics) to collect lunar-specific calibration data. Phase 3 (months 6–9): model training and cross-validation. Phase 4 (months 9–14): shadow-run alongside existing manual scheduling with safety review.<br><br>The risk is this exceeds the 12-month Phase 1 scope. The mitigation: deploy a conservative rule-based scheduler at month 6 (based on ISS research) while the ML model completes calibration — LRI gets a working product, we get a validation runway.<br><br><span class="verdict amber">Timeline risk: fatigue model will not be ML-validated within Phase 1. Plan for rule-based v1 then ML v2 in Phase 2.</span>'},
+  {tag:"tag-d",tl:"MOD D",q:"What does a sub-60-second emergency response architecture actually look like?",a:'<strong>It requires bypassing the AI stack entirely for safety-critical paths.</strong> The architecture has three layers: (1) Hardware sensor layer — 2,400 sensors stream to a local edge node via MQTT with under 5ms latency; (2) Rules engine — a deterministic pre-compiled decision tree triggers protocol initiation in under 2 seconds for known signatures (decompression, CO2 spike, radiation threshold breach); (3) AI advisory layer — runs in parallel to provide context to crew, but does NOT gate protocol execution. Total detection-to-initiation: approximately 8–12 seconds for known event types. The remaining 48 seconds budget covers crew notification, PA broadcast, airlock pre-staging, and evacuation display activation.<br><br><span class="verdict green">Architecture is sound. Key proposal commitment: safety-critical paths are rules-engine only — AI augments but never gates emergency response.</span>'},
+  {tag:"tag-x",tl:"RISK",q:"What's the single biggest reason we could lose this contract?",a:'<strong>Underestimating the offline AI requirement in our proposal.</strong> If our proposal treats offline capability as a feature ("graceful degradation") rather than a first-class architectural commitment with specific model names, hardware specs, and accuracy guarantees, a technically literate evaluation panel will flag it immediately. LRI has clearly been burned before — the RFP specifically calls out "slow response times in low-connectivity environments" as their top pain point. This is their number-one problem. It must be our number-one solution.<br><br>Secondary risk: proposing 99.999% uptime without a detailed redundancy architecture. Making that promise without showing the active-active hardware topology, failover SLA, and spare parts logistics plan reads as a marketing number, not an engineering commitment.<br><br><span class="verdict red">Watch item: do not let the offline AI section be shorter than 3 pages in the technical proposal.</span>'},
+  {tag:"tag-x",tl:"EVAL",q:"Which evaluation criterion are we best and worst positioned on?",a:'Based on the 5-criteria weighted scoring matrix in the RFP:<br><br><div class="data-row"><div class="data-label">Technical approach (30% weight)</div><div class="data-bar-wrap"><div class="data-fill" style="width:80%;background:#34d399"></div></div><div class="data-val">80%</div></div><div class="data-row"><div class="data-label">Innovation / AI-ML (20% weight)</div><div class="data-bar-wrap"><div class="data-fill" style="width:85%;background:#34d399"></div></div><div class="data-val">85%</div></div><div class="data-row"><div class="data-label">Team experience (25% weight)</div><div class="data-bar-wrap"><div class="data-fill" style="width:65%;background:#EF9F27"></div></div><div class="data-val">65%</div></div><div class="data-row"><div class="data-label">Cost and value (15% weight)</div><div class="data-bar-wrap"><div class="data-fill" style="width:78%;background:#34d399"></div></div><div class="data-val">78%</div></div><div class="data-row"><div class="data-label">Timeline and milestones (10%)</div><div class="data-bar-wrap"><div class="data-fill" style="width:72%;background:#EF9F27"></div></div><div class="data-val">72%</div></div><br><strong>Best:</strong> Innovation/AI-ML (20%) — edge-native LLM and anomaly detection story is differentiated. <strong>Worst:</strong> Team experience (25%) — no direct lunar/space hospitality past performance. This is the highest-weight gap. Mitigate by leading with analogous critical infrastructure case studies and co-branding a space-qualified subcontractor on the team org chart.<br><br><span class="verdict amber">Action: recruit a credible aerospace subcontractor before submission to shore up the 25% experience criterion.</span>'},
+  {tag:"tag-x",tl:"MARS",q:"How do we credibly promise Mars scalability without overcommitting?",a:'<strong>Frame it as architectural principle, not a product guarantee.</strong> LRI mentioned Mars 2029 in the technical requirements — they are testing whether bidders take the long view. The right language is: "Our edge-first, offline-capable architecture extends to higher-latency environments by design. A system built to operate through 14-minute lunar blackouts requires only configuration changes — not re-architecture — to handle 24-minute Mars communication delays. We are not promising a Mars product today; we are promising that your Phase 1 investment will not be stranded."<br><br>We should include a one-page "Mars readiness" appendix in the proposal that maps each Phase 1 architectural decision to its Mars scalability benefit. This costs us nothing to write and signals strategic partnership thinking that LRI will not get from any other bidder.<br><br><span class="verdict green">Low-effort, high-signal differentiator. Budget half a day to write the Mars appendix.</span>'},
+  {tag:"tag-x",tl:"TIMELINE",q:"Is the 12-month Phase 1 timeline realistic?",a:'<strong>Tight but achievable for 3 of 4 modules.</strong> Module C (Supply Chain) and Module B core scheduling are 6–8 month builds. Module A concierge with offline SLM fine-tuning is 8–10 months. Module D is the constraint — the combination of 2,400-sensor integration, hardware redundancy setup, safety certification review, and 99.999% uptime validation realistically requires 14–16 months for a production-safe deployment.<br><br><div class="data-row"><div class="data-label">Module C — Supply Chain</div><div class="data-bar-wrap"><div class="data-fill" style="width:57%;background:#34d399"></div></div><div class="data-val">8 mo</div></div><div class="data-row"><div class="data-label">Module B — Crew Ops</div><div class="data-bar-wrap"><div class="data-fill" style="width:64%;background:#34d399"></div></div><div class="data-val">9 mo</div></div><div class="data-row"><div class="data-label">Module A — Concierge</div><div class="data-bar-wrap"><div class="data-fill" style="width:71%;background:#EF9F27"></div></div><div class="data-val">10 mo</div></div><div class="data-row"><div class="data-label">Module D — Safety (full prod)</div><div class="data-bar-wrap"><div class="data-fill" style="width:100%;background:#E24B4A"></div></div><div class="data-val">14 mo</div></div><br><span class="verdict amber">Proposal approach: commit to 12-month MVP with Module D in operational pilot status at month 12, full production certification by month 14. Scope this into Phase 1 contract language explicitly.</span>'}
+];
+
+document.getElementById('qa-list').innerHTML=qs.map((q,i)=>'<div class="qa-item"><div class="qa-q" onclick="toggle('+i+')"><span class="q-tag '+q.tag+'">'+q.tl+'</span><span class="q-text">'+q.q+'</span><svg class="qa-chevron" id="chev-'+i+'" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="qa-a" id="ans-'+i+'">'+q.a+'</div></div>').join('');
+
+function toggle(i){
+  const a=document.getElementById('ans-'+i);
+  const q=a.previousElementSibling;
+  const c=document.getElementById('chev-'+i);
+  const open=a.classList.contains('open');
+  a.classList.toggle('open',!open);
+  q.classList.toggle('open',!open);
+  c.classList.toggle('open',!open);
+}
+
+function showPane(id,el){
+  document.querySelectorAll('.pane').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('pane-'+id).classList.add('active');
+  el.classList.add('active');
+}
+</script>
+</body>
+</html>
